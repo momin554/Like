@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<meta name="referrer" content="no-referrer">
+<title>মিস্টার মোমিন — FreeLikes Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0d12;
+  --bg2:#111722;
+  --bg3:#161d2b;
+  --line:#232c3d;
+  --line2:#31405a;
+  --text:#eef3fb;
+  --muted:#9aa8bf;
+  --accent:#5ee6a8;
+  --accent2:#4cc3ff;
+  --warn:#ffcc66;
+  --danger:#ff6b7a;
+  --good:#5ee6a8;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --radius:14px;
+  --topbar-h:68px;
+  --font-bn:'Hind Siliguri','Noto Sans Bengali',sans-serif;
+  --font-ui:'Space Grotesk','Hind Siliguri',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(76,195,255,.13), transparent 60%),
+    radial-gradient(900px 500px at 90% -20%, rgba(94,230,168,.10), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  font-family:var(--font-bn);
+  overflow:hidden;
+}
+button,input,select{font:inherit;color:inherit}
+a{color:inherit}
+.topbar{
+  position:fixed;top:0;left:0;right:0;height:var(--topbar-h);z-index:50;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 14px 0 16px;
+  background:linear-gradient(180deg, rgba(17,23,34,.96), rgba(13,18,27,.92));
+  border-bottom:1px solid var(--line);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:0 4px 24px rgba(0,0,0,.25);
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;}
+.logo{
+  width:40px;height:40px;border-radius:12px;flex:0 0 auto;
+  background:linear-gradient(135deg, #1f6b52, #1a4d72);
+  border:1px solid rgba(94,230,168,.35);
+  display:grid;place-items:center;
+  box-shadow:0 0 0 3px rgba(94,230,168,.06), 0 8px 18px rgba(0,0,0,.3);
+  position:relative;overflow:hidden;
+}
+.logo svg{width:22px;height:22px;display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.logo::after{content:"";position:absolute;inset:-40% auto auto -40%;width:80%;height:80%;background:radial-gradient(circle, rgba(255,255,255,.25), transparent 65%);pointer-events:none;}
+.brand-text{min-width:0}
+.brand-title{font-family:var(--font-ui);font-size:15px;font-weight:700;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px;}
+.brand-title .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(94,230,168,.10);flex:0 0 auto;}
+.brand-sub{margin-top:2px;font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.1px;}
+.brand-sub .dev-name{font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;font-weight:700;font-size:13.5px;background:linear-gradient(90deg, #7ef2c2 0%, #7fd6ff 45%, #c9a7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.3px;}
+.brand-sub .label{color:#b7c6db;font-weight:500}
+.controls{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{height:40px;min-width:40px;padding:0 12px;border-radius:11px;border:1px solid var(--line2);background:linear-gradient(180deg, #1a2231, #141b28);color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:all .18s ease;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);}
+.icon-btn:hover{transform:translateY(-1px);border-color:#456086;background:linear-gradient(180deg,#202b3d,#172033)}
+.icon-btn:active{transform:translateY(0)}
+.icon-btn svg{width:18px;height:18px;flex:0 0 auto}
+.icon-btn .btn-label{font-size:13px;font-weight:600}
+.icon-btn.primary{background:linear-gradient(180deg,#1a4a3a,#153a2e);border-color:#2f7a5f;color:#d9fff0;}
+.icon-btn.primary:hover{background:linear-gradient(180deg,#1f5a46,#194436);border-color:#45a07f}
+.icon-btn.active-setting{border-color:#4e8bd6; box-shadow:0 0 0 2px rgba(76,195,255,.12)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:0 12px;height:36px;border-radius:999px;background:#121a26;border:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:600;max-width:280px;}
+.status-pill .s-dot{width:8px;height:8px;border-radius:50%;background:#8897ad;flex:0 0 auto;box-shadow:0 0 0 4px rgba(136,151,173,.10);}
+.status-pill.loading .s-dot{background:var(--warn);box-shadow:0 0 0 4px rgba(255,204,102,.12);animation:pulse 1s infinite}
+.status-pill.ok .s-dot{background:var(--good);box-shadow:0 0 0 4px rgba(94,230,168,.12)}
+.status-pill.bad .s-dot{background:var(--danger);box-shadow:0 0 0 4px rgba(255,107,122,.12)}
+.status-pill .s-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.5);opacity:.4}}
+.main{position:fixed;top:var(--topbar-h);left:0;right:0;bottom:0;background:#0b1018;}
+.frame-wrap{position:absolute;inset:0;}
+#siteFrame{width:100%;height:100%;border:0;background:#fff;display:block;}
+.frame-wrap.blocked #siteFrame{filter:grayscale(.1) brightness(.7);}
+.overlay{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg, rgba(10,13,18,.35), rgba(10,13,18,.72));backdrop-filter: blur(2px);}
+.overlay.show{display:flex}
+.card{width:min(720px, 100%);background:linear-gradient(180deg, #151d2a, #101722);border:1px solid #2a3650;border-radius:20px;padding:24px 22px;box-shadow:var(--shadow);}
+.card h2{margin:0 0 8px 0;font-size:22px;line-height:1.25;font-family:var(--font-ui);}
+.card p{margin:0 0 10px 0;color:#c5d2e5;line-height:1.7;font-size:14px}
+.card .reason{margin:12px 0 16px;padding:12px 14px;border-radius:12px;background:#0f1622;border:1px solid #26324a;color:#dbe7f8;font-size:13px;line-height:1.7;}
+.card .reason b{color:#fff}
+.card .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{height:42px;padding:0 16px;border-radius:11px;border:1px solid #3a4d6b;background:#1a2435;color:#eef5ff;cursor:pointer;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;}
+.btn:hover{background:#22304a}
+.btn.green{background:linear-gradient(180deg,#1d5a45,#174737);border-color:#3a9b76;color:#eafff6}
+.btn.blue{background:linear-gradient(180deg,#1f4f7a,#183f63);border-color:#4f8fd1;color:#eef7ff}
+.note{margin-top:14px;padding-top:12px;border-top:1px solid #26324a;color:#9fb0c9;font-size:12.5px;line-height:1.7;}
+.drawer-backdrop{position:fixed;inset:0;top:var(--topbar-h);background:rgba(5,8,12,.35);z-index:60;display:none;}
+.drawer-backdrop.show{display:block}
+.drawer{position:fixed;top:calc(var(--topbar-h) + 10px);right:10px;z-index:70;width:min(420px, calc(100vw - 20px));max-height:calc(100vh - var(--topbar-h) - 20px);overflow:auto;background:linear-gradient(180deg,#151d2b,#101723);border:1px solid #2b3850;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:16px;display:none;}
+.drawer.show{display:block}
+.drawer h3{margin:0 0 4px 0;font-size:18px;font-family:var(--font-ui);}
+.drawer .sub{margin:0 0 14px 0;color:var(--muted);font-size:13px;line-height:1.6}
+.setting-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid #22304a;}
+.setting-row .sr-text{min-width:0}
+.setting-row .sr-title{font-size:14px;font-weight:700;color:#eef4ff;margin-bottom:3px}
+.setting-row .sr-desc{font-size:12px;color:#9fb0c9;line-height:1.6}
+.switch{position:relative;width:48px;height:28px;flex:0 0 auto;margin-top:2px;}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;cursor:pointer;border-radius:999px;background:#34455f;border:1px solid #4a5f80;transition:.2s;}
+.slider::before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;border-radius:50%;background:#dbe6f5;transition:.2s;}
+.switch input:checked + .slider{background:#1f6a52;border-color:#43a17d}
+.switch input:checked + .slider::before{transform:translateX(20px);background:#ecfff8}
+.field{margin-top:10px}
+.field label{display:block;font-size:12px;color:#a9bad1;margin-bottom:6px;font-weight:600}
+.field input[type="text"]{width:100%;height:42px;border-radius:10px;border:1px solid #344a67;background:#0f1622;color:#eef4ff;padding:0 12px;outline:none;}
+.field input[type="text"]:focus{border-color:#5a93d8}
+.drawer .meta{margin-top:14px;padding:12px;border-radius:12px;background:#0f1622;border:1px solid #24324a;font-size:12px;color:#a9bad1;line-height:1.75;}
+.drawer .meta code{color:#d7e7ff;word-break:break-all}
+.drawer .meta .k{color:#d3e2f8;font-weight:700}
+.drawer-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.small-btn{height:36px;padding:0 12px;border-radius:10px;border:1px solid #3a4d6b;background:#182235;color:#eef5ff;cursor:pointer;font-size:12.5px;font-weight:700;}
+.small-btn:hover{background:#21304a}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(16px);background:#182233;border:1px solid #365074;color:#eef5ff;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:var(--shadow);z-index:100;opacity:0;pointer-events:none;transition:all .2s ease;max-width:min(560px, calc(100vw - 32px));text-align:center;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.info-bar{position:absolute;left:12px;bottom:12px;z-index:20;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none;}
+.chip{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:rgba(16,23,35,.86);border:1px solid rgba(70,92,126,.7);color:#c9d8ec;font-size:11px;font-weight:600;backdrop-filter: blur(6px);}
+.chip b{color:#eef6ff}
+@media (max-width: 860px){.status-pill{display:none}.icon-btn .btn-label{display:none}.icon-btn{padding:0 10px}.brand-title{font-size:14px}}
+@media (max-width: 520px){:root{--topbar-h:64px}.topbar{padding:0 10px 0 12px;gap:8px}.logo{width:36px;height:36px}.brand-sub{font-size:11.5px}.brand-sub .dev-name{font-size:12.5px}.icon-btn{height:38px;min-width:38px}.card{padding:18px 16px}.card h2{font-size:19px}}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3l2.9 5.88 6.5.94-4.7 4.58 1.1 6.47L12 17.9 6.2 20.87l1.1-6.47L2.6 9.82l6.5-.94L12 3z" fill="url(#g1)"/>
+          <defs><linearGradient id="g1" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop stop-color="#7EF2C2"/><stop offset="1" stop-color="#7FD6FF"/></linearGradient></defs>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title"><span class="dot"></span><span>FreeLikes Premium Panel</span></div>
+        <div class="brand-sub"><span class="label">ডেভেলপার:</span> <span class="dev-name">মিস্টার মোমিন ইসলাম</span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div id="statusPill" class="status-pill loading" title="লোড স্ট্যাটাস"><span class="s-dot"></span><span class="s-text" id="statusText">লোড হচ্ছে...</span></div>
+      <button class="icon-btn" id="btnRefresh" title="রিফ্রেশ (Reload)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        <span class="btn-label">রিফ্রেশ</span>
+      </button>
+      <button class="icon-btn" id="btnSettings" title="সেটিংস">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2.01-.09l-.16-.09a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.17a2 2 0 0 1-1 1.72l-.15.1a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.16-.1a2 2 0 0 1 2.01-.08l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2.01.08l.16.1a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.1a2 2 0 0 1-1-1.72v-.17a2 2 0 0 1 1-1.72l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.16.09a2 2 0 0 1-2.01.09l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="btn-label">সেটিংস</span>
+      </button>
+      <button class="icon-btn primary" id="btnOpenNew" title="নতুন ট্যাবে খুলুন">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        <span class="btn-label">নতুন ট্যাব</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="settingsDrawer" aria-label="সেটিংস প্যানেল">
+    <h3>সেটিংস</h3>
+    <p class="sub">এখান থেকে লোড মোড, অ্যাড-ব্লক চেষ্টা এবং অন্যান্য অপশন নিয়ন্ত্রণ করুন।</p>
+    <div class="setting-row">
+      <div class="sr-text">
+        <div class="sr-title">অ্যাড/পপআপ ব্লক (চেষ্টা)</div>
+        <div class="sr-desc">পরিচিত অ্যাড ডোমেইন ও <code>window.open</code> পপআপ ব্লক করার চেষ্টা করবে। বাইরের সাইটের ভিতরের সার্ভার-সাইড অ্যাড পুরোপুরি বন্ধ নাও হতে পারে।</div>
+      </div>
+      <label class="switch" title="অ্যাড ব্লক টগল"><input type="checkbox" id="toggleAdBlock" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div class="sr-text">
+        <div class="sr-title">লোকাল প্রক্সি মোড (সুপারিশকৃত)</div>
+        <div class="sr-desc">এই পেজটি <code>server.py</code> দিয়ে চালালে প্রক্সির মাধ্যমে সাইট লোড হবে—এতে iframe ব্লক (X-Frame-Options/CSP) এড়ানো ও কিছু অ্যাড স্ক্রিপ্ট ফিল্টার সহজ হয়।</div>
+      </div>
+      <label class="switch" title="প্রক্সি মোড টগল"><input type="checkbox" id="toggleProxy" checked><span class="slider"></span></label>
+    </div>
+    <div class="setting-row">
+      <div class="sr-text">
+        <div class="sr-title">লোড হলে ওভারলে লুকান</div>
+        <div class="sr-desc">সফলভাবে লোড হলে ব্লক/ত্রুটি ওভারলে স্বয়ংক্রিয়ভাবে লুকিয়ে রাখবে।</div>
+      </div>
+      <label class="switch" title="ওভারলে টগল"><input type="checkbox" id="toggleAutoHide" checked><span class="slider"></span></label>
+    </div>
+    <div class="field">
+      <label for="targetUrl">টার্গেট ওয়েবসাইট URL</label>
+      <input type="text" id="targetUrl" value="https://freelikes.shop/" spellcheck="false">
+    </div>
+    <div class="drawer-actions">
+      <button class="small-btn" id="btnApply">প্রয়োগ করুন</button>
+      <button class="small-btn" id="btnReset">ডিফল্ট রিসেট</button>
+      <button class="small-btn" id="btnTestProxy">প্রক্সি পরীক্ষা</button>
+    </div>
+    <div class="meta" id="metaBox">
+      <div><span class="k">মূল লিংক:</span> <code id="metaTarget">https://freelikes.shop/</code></div>
+      <div><span class="k">বর্তমান মোড:</span> <span id="metaMode">—</span></div>
+      <div><span class="k">অ্যাড ব্লক:</span> <span id="metaAdblock">—</span></div>
+      <div><span class="k">ব্লক তালিকা:</span> <span id="metaBlockCount">0</span></div>
+      <div style="margin-top:8px;color:#93a7c3;">নোট: <code>freelikes.shop</code> সার্ভার <code>X-Frame-Options: SAMEORIGIN</code> এবং <code>CSP frame-ancestors 'self'</code> পাঠায়, তাই সরাসরি অন্য অরিজিন থেকে iframe-এ ব্লক হতে পারে। সে ক্ষেত্রে প্রক্সি মোড বা "নতুন ট্যাব" ব্যবহার করুন।</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="frame-wrap" id="frameWrap">
+      <iframe id="siteFrame" title="FreeLikes Shop" src="about:blank"
+        allow="clipboard-read; clipboard-write; fullscreen; autoplay; encrypted-media; picture-in-picture"
+        referrerpolicy="no-referrer"></iframe>
+
+      <div class="overlay show" id="overlay">
+        <div class="card">
+          <h2 id="overlayTitle">সাইটটি লোড হচ্ছে...</h2>
+          <p id="overlayDesc">অনুগ্রহ করে অপেক্ষা করুন। পেজটি লোড করা হচ্ছে।</p>
+          <div class="reason" id="overlayReason"><b>স্ট্যাটাস:</b> প্রস্তুত হচ্ছে...</div>
+          <div class="actions">
+            <button class="btn green" id="btnOverlayRetry">আবার চেষ্টা করুন</button>
+            <button class="btn blue" id="btnOverlayOpen">সরাসরি নতুন ট্যাবে খুলুন</button>
+            <button class="btn" id="btnOverlayProxy">প্রক্সি মোডে খুলুন</button>
+            <button class="btn" id="btnOverlayHide">এই বার্তা লুকান</button>
+          </div>
+          <div class="note">
+            <b>সম্ভাব্য কারণ (যদি ব্লক হয়):</b> লক্ষ্য সাইটটি <code>X-Frame-Options: SAMEORIGIN</code> এবং <code>Content-Security-Policy: frame-ancestors 'self'</code> ব্যবহার করে, তাই সরাসরি iframe এম্বেড ব্রাউজার ব্লক করতে পারে। সমাধান: এই ফোল্ডারের <code>server.py</code> দিয়ে চালিয়ে প্রক্সি মোড ব্যবহার করুন, অথবা সরাসরি নতুন ট্যাবে খুলুন।
+          </div>
+        </div>
+      </div>
+
+      <div class="info-bar">
+        <div class="chip"><b>টার্গেট:</b> <span id="chipTarget">freelikes.shop</span></div>
+        <div class="chip"><b>মোড:</b> <span id="chipMode">—</span></div>
+      </div>
+    </div>
+  </main>
+  <div class="toast" id="toast"></div>
+<script>
+
+(function(){
+  'use strict';
+
+  var DEFAULT_TARGET = 'https://freelikes.shop/';
+  var AD_BLOCKLIST = [
+    'afders.org','quge5.com','googlesyndication.com','adsbygoogle',
+    'adsbitvex.com','highperformanceformat.com','bicea.org',
+    'doubleclick.net','googleadservices.com','adservice.google.com',
+    'popads.net','popcash.net','propellerads.com','adsterra.com','onclicka.com'
+  ];
+
+  var state = {
+    target: DEFAULT_TARGET,
+    adBlock: true,
+    useProxy: true,
+    autoHideOverlay: true,
+    mode: 'init',
+    loadTimer: null,
+    lastLoadAt: 0,
+    blockedPopups: 0,
+    blockedNavigations: 0,
+    proxyAvailable: null
+  };
+
+  var frame = document.getElementById('siteFrame');
+  var frameWrap = document.getElementById('frameWrap');
+  var overlay = document.getElementById('overlay');
+  var overlayTitle = document.getElementById('overlayTitle');
+  var overlayDesc = document.getElementById('overlayDesc');
+  var overlayReason = document.getElementById('overlayReason');
+  var statusPill = document.getElementById('statusPill');
+  var statusText = document.getElementById('statusText');
+  var chipTarget = document.getElementById('chipTarget');
+  var chipMode = document.getElementById('chipMode');
+  var metaTarget = document.getElementById('metaTarget');
+  var metaMode = document.getElementById('metaMode');
+  var metaAdblock = document.getElementById('metaAdblock');
+  var metaBlockCount = document.getElementById('metaBlockCount');
+
+  var btnRefresh = document.getElementById('btnRefresh');
+  var btnSettings = document.getElementById('btnSettings');
+  var btnOpenNew = document.getElementById('btnOpenNew');
+  var drawer = document.getElementById('settingsDrawer');
+  var drawerBackdrop = document.getElementById('drawerBackdrop');
+  var toggleAdBlock = document.getElementById('toggleAdBlock');
+  var toggleProxy = document.getElementById('toggleProxy');
+  var toggleAutoHide = document.getElementById('toggleAutoHide');
+  var targetUrlInput = document.getElementById('targetUrl');
+  var btnApply = document.getElementById('btnApply');
+  var btnReset = document.getElementById('btnReset');
+  var btnTestProxy = document.getElementById('btnTestProxy');
+  var btnOverlayRetry = document.getElementById('btnOverlayRetry');
+  var btnOverlayOpen = document.getElementById('btnOverlayOpen');
+  var btnOverlayProxy = document.getElementById('btnOverlayProxy');
+  var btnOverlayHide = document.getElementById('btnOverlayHide');
+
+  function showToast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+  }
+  function setStatus(kind, text){
+    statusPill.className = 'status-pill ' + (kind || '');
+    statusText.textContent = text;
+  }
+  function normalizeUrl(u){
+    u = (u || '').trim();
+    if (!u) return DEFAULT_TARGET;
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+    return u;
+  }
+  function hostOf(u){
+    try { return new URL(u).hostname.toLowerCase(); } catch(e){ return String(u||''); }
+  }
+  function isBlockedUrl(u){
+    if (!u) return false;
+    var s = String(u).toLowerCase();
+    for (var i=0;i<AD_BLOCKLIST.length;i++){
+      if (s.indexOf(AD_BLOCKLIST[i]) !== -1) return true;
+    }
+    return false;
+  }
+  function escapeHtml(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+    });
+  }
+  function updateMeta(){
+    metaTarget.textContent = state.target;
+    metaMode.textContent = state.mode;
+    metaAdblock.textContent = state.adBlock ? 'চালু (চেষ্টা)' : 'বন্ধ';
+    metaBlockCount.textContent = String(AD_BLOCKLIST.length) + ' ডোমেইন (পপআপ ব্লক: ' + state.blockedPopups + ', এলিমেন্ট ব্লক: ' + state.blockedNavigations + ')';
+    chipTarget.textContent = hostOf(state.target) || 'freelikes.shop';
+    chipMode.textContent = state.mode;
+  }
+  function showOverlay(title, desc, reasonHtml){
+    overlayTitle.textContent = title;
+    overlayDesc.textContent = desc;
+    overlayReason.innerHTML = reasonHtml;
+    overlay.classList.add('show');
+    frameWrap.classList.add('blocked');
+  }
+  function hideOverlay(){ overlay.classList.remove('show'); frameWrap.classList.remove('blocked'); }
+
+  function saveSettings(){
+    try {
+      localStorage.setItem('mm_panel_settings', JSON.stringify({
+        target: state.target, adBlock: state.adBlock, useProxy: state.useProxy, autoHideOverlay: state.autoHideOverlay
+      }));
+    } catch(e){}
+  }
+  function loadSettings(){
+    try {
+      var raw = localStorage.getItem('mm_panel_settings');
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && typeof s === 'object'){
+        if (s.target) state.target = normalizeUrl(s.target);
+        if (typeof s.adBlock === 'boolean') state.adBlock = s.adBlock;
+        if (typeof s.useProxy === 'boolean') state.useProxy = s.useProxy;
+        if (typeof s.autoHideOverlay === 'boolean') state.autoHideOverlay = s.autoHideOverlay;
+      }
+    } catch(e){}
+  }
+
+  // --- Ad/popup guard (wrapper level) ---
+  var realOpen = window.open.bind(window);
+  window.open = function(url, name, specs){
+    var u = url ? String(url) : '';
+    if (state.adBlock && (!u || isBlockedUrl(u))){
+      state.blockedPopups++; updateMeta();
+      console.warn('[AdBlock] blocked popup:', u);
+      showToast('একটি পপআপ/অ্যাড ব্লক করা হয়েছে');
+      return null;
+    }
+    return realOpen(url, name, specs);
+  };
+
+  document.addEventListener('click', function(e){
+    if (!state.adBlock) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (isBlockedUrl(href)){
+      e.preventDefault(); e.stopPropagation();
+      state.blockedNavigations++; updateMeta();
+      showToast('অ্যাড লিংক ব্লক করা হয়েছে');
+    }
+  }, true);
+
+  var mo = new MutationObserver(function(muts){
+    if (!state.adBlock) return;
+    muts.forEach(function(m){
+      (m.addedNodes || []).forEach(function(node){
+        if (!node || node.nodeType !== 1) return;
+        var tag = (node.tagName || '').toLowerCase();
+        if (tag === 'iframe' || tag === 'script' || tag === 'img'){
+          var src = node.getAttribute('src') || node.getAttribute('href') || '';
+          if (src && isBlockedUrl(src)){
+            node.remove();
+            state.blockedNavigations++; updateMeta();
+            console.warn('[AdBlock] removed injected element:', src);
+          }
+        }
+      });
+    });
+  });
+  mo.observe(document.documentElement, {childList:true, subtree:true});
+
+  function proxyBase(){
+    return location.origin + '/__proxy__?url=';
+  }
+  function buildFrameUrl(){
+    if (state.useProxy && location.protocol !== 'file:'){
+      return proxyBase() + encodeURIComponent(state.target);
+    }
+    return state.target;
+  }
+
+  function setFrameSrc(url){
+    // force reload even if same url
+    try { frame.src = 'about:blank'; } catch(e){}
+    setTimeout(function(){ frame.src = url; }, 30);
+  }
+
+  function loadSite(reason){
+    clearTimeout(state.loadTimer);
+    state.lastLoadAt = Date.now();
+    var url = buildFrameUrl();
+    var usingProxy = url.indexOf('/__proxy__?url=') !== -1;
+    state.mode = usingProxy ? 'প্রক্সি (লোকাল সার্ভার)' : 'সরাসরি (ডাইরেক্ট)';
+    updateMeta();
+
+    setStatus('loading', usingProxy ? 'প্রক্সি মোডে লোড হচ্ছে...' : 'সরাসরি লোড হচ্ছে...');
+    showOverlay(
+      'সাইটটি লোড হচ্ছে...',
+      usingProxy ? 'লোকাল প্রক্সি সার্ভারের মাধ্যমে freelikes.shop লোড করা হচ্ছে।' : 'সরাসরি freelikes.shop লোড করার চেষ্টা করা হচ্ছে।',
+      '<b>স্ট্যাটাস:</b> ' + escapeHtml(reason || 'লোড শুরু হয়েছে') + '<br><b>মোড:</b> ' + escapeHtml(state.mode) + '<br><b>URL:</b> <code>' + escapeHtml(state.target) + '</code>' +
+      (usingProxy ? '' : '<br><br><b>সতর্কতা:</b> সরাসরি মোডে লক্ষ্য সাইটের <code>X-Frame-Options/CSP</code> নীতির কারণে iframe ব্লক হতে পারে।')
+    );
+
+    setFrameSrc(url);
+
+    // Fallback timer: if we can't confirm, show actionable message.
+    state.loadTimer = setTimeout(function(){
+      // If we are in proxy mode and page likely loaded, keep overlay hidden logic to onload.
+      // If still showing, offer options.
+      if (!overlay.classList.contains('show')) return;
+      setStatus('bad', 'লোড নিশ্চিত করা যায়নি (সম্ভবত ব্লক/স্লো)');
+      showOverlay(
+        'লোড নিশ্চিত করা যায়নি',
+        'সাইটটি লোড হতে দেরি হচ্ছে, অথবা ব্রাউজার iframe এম্বেড ব্লক করেছে।',
+        '<b>সম্ভাব্য কারণ:</b> ' + (usingProxy
+          ? 'লোকাল প্রক্সি সার্ভার চালু নেই, অথবা নেটওয়ার্ক/টার্গেট সাইট স্লো।'
+          : 'টার্গেট সাইট <code>X-Frame-Options: SAMEORIGIN</code> এবং <code>CSP frame-ancestors \'self\'</code> পাঠায়, তাই সরাসরি iframe ব্লক হতে পারে।')
+        + '<br><b>বর্তমান মোড:</b> ' + escapeHtml(state.mode)
+        + '<br><b>টার্গেট:</b> <code>' + escapeHtml(state.target) + '</code>'
+        + '<br><br><b>সমাধান:</b> ' + (usingProxy ? '<code>server.py</code> চালু আছে কিনা দেখুন, তারপর "আবার চেষ্টা করুন" চাপুন।' : '“প্রক্সি মোডে খুলুন” চাপুন (server.py প্রয়োজন) অথবা “সরাসরি নতুন ট্যাবে খুলুন” ব্যবহার করুন।')
+      );
+    }, 7000);
+  }
+
+  function onFrameLoad(){
+    clearTimeout(state.loadTimer);
+    var usingProxy = (frame.src || '').indexOf('/__proxy__?url=') !== -1;
+    var src = frame.src || '';
+
+    // If we intentionally reset to about:blank ignore
+    if (src === 'about:blank') return;
+
+    // We cannot read cross-origin iframe content; load event still fires in many cases.
+    // Treat load event as "frame responded". For direct mode, XFO/CSP block may prevent rendering but load may still fire inconsistently.
+    // So show success, but keep hint available in settings.
+    setStatus('ok', usingProxy ? 'প্রক্সি মোডে লোড হয়েছে' : 'লোড কমান্ড সম্পন্ন (সরাসরি)');
+    updateMeta();
+
+    if (state.autoHideOverlay){
+      hideOverlay();
+    } else {
+      showOverlay(
+        'ফ্রেম লোড ইভেন্ট পাওয়া গেছে',
+        usingProxy ? 'লোকাল প্রক্সির মাধ্যমে সাইট লোড হয়েছে।' : 'সরাসরি লোডের চেষ্টা সম্পন্ন হয়েছে। যদি ভেতরে সাইট না দেখান, তাহলে এটি iframe ব্লকের কারণে হতে পারে।',
+        '<b>স্ট্যাটাস:</b> ফ্রেম লোড ইভেন্ট ট্রিগার হয়েছে।<br><b>মোড:</b> ' + escapeHtml(state.mode) + '<br><b>URL:</b> <code>' + escapeHtml(state.target) + '</code>' +
+        (!usingProxy ? '<br><br><b>নোট:</b> এই সাইটের হেডারে <code>X-Frame-Options: SAMEORIGIN</code> ও <code>frame-ancestors \'self\'</code> আছে, তাই ডাইরেক্ট iframe ব্লক হওয়া স্বাভাবিক।' : '')
+      );
+    }
+  }
+
+  function onFrameError(){
+    clearTimeout(state.loadTimer);
+    setStatus('bad', 'ফ্রেম লোড করতে সমস্যা');
+    showOverlay(
+      'ফ্রেম লোড করা যায়নি',
+      'iframe লোডের সময় একটি ত্রুটি হয়েছে।',
+      '<b>কারণ:</b> নেটওয়ার্ক সমস্যা, সার্ভার রেসপন্স নেই, অথবা ব্রাউজার নীতি দ্বারা ব্লক।<br><b>মোড:</b> ' + escapeHtml(state.mode) + '<br><b>টার্গেট:</b> <code>' + escapeHtml(state.target) + '</code>'
+    );
+  }
+
+  // Proxy health check (only works when served by server.py)
+  function testProxy(){
+    if (location.protocol === 'file:'){
+      state.proxyAvailable = false;
+      showToast('file:// মোডে প্রক্সি কাজ করবে না। server.py চালান।');
+      showOverlay(
+        'প্রক্সি পরীক্ষা সম্ভব নয়',
+        'আপনি ফাইলটি সরাসরি (file://) খুলেছেন।',
+        '<b>কারণ:</b> লোকাল প্রক্সি এন্ডপয়েন্ট <code>/__proxy__</code> কাজ করার জন্য <code>server.py</code> প্রয়োজন।<br><br><b>সমাধান:</b> Termux-এ চালান:<br><code>python3 server.py</code><br>তারপর দেখানো লোকাল URL খুলুন।'
+      );
+      setStatus('bad', 'প্রক্সি উপলব্ধ নয় (file://)');
+      return Promise.resolve(false);
+    }
+    setStatus('loading', 'প্রক্সি পরীক্ষা করা হচ্ছে...');
+    return fetch('/__health__', {cache:'no-store'})
+      .then(function(r){ return r.json().catch(function(){ return {}; }); })
+      .then(function(j){
+        var ok = !!(j && j.ok);
+        state.proxyAvailable = ok;
+        if (ok){
+          showToast('প্রক্সি সার্ভার সক্রিয় আছে');
+          setStatus('ok', 'প্রক্সি সার্ভার প্রস্তুত');
+        } else {
+          showToast('প্রক্সি সাড়া দিচ্ছে না');
+          setStatus('bad', 'প্রক্সি সাড়া দিচ্ছে না');
+        }
+        return ok;
+      })
+      .catch(function(){
+        state.proxyAvailable = false;
+        showToast('প্রক্সি পাওয়া যায়নি');
+        setStatus('bad', 'প্রক্সি পাওয়া যায়নি');
+        return false;
+      });
+  }
+
+  function openDirectNewTab(){
+    window.open(state.target, '_blank', 'noopener,noreferrer');
+  }
+
+  function applySettingsFromUI(){
+    state.target = normalizeUrl(targetUrlInput.value);
+    state.adBlock = !!toggleAdBlock.checked;
+    state.useProxy = !!toggleProxy.checked;
+    state.autoHideOverlay = !!toggleAutoHide.checked;
+    saveSettings();
+    updateMeta();
+  }
+
+  function syncUI(){
+    targetUrlInput.value = state.target;
+    toggleAdBlock.checked = state.adBlock;
+    toggleProxy.checked = state.useProxy;
+    toggleAutoHide.checked = state.autoHideOverlay;
+    updateMeta();
+  }
+
+  function openSettings(){
+    drawer.classList.add('show');
+    drawerBackdrop.classList.add('show');
+    btnSettings.classList.add('active-setting');
+  }
+  function closeSettings(){
+    drawer.classList.remove('show');
+    drawerBackdrop.classList.remove('show');
+    btnSettings.classList.remove('active-setting');
+  }
+  function toggleSettings(){
+    if (drawer.classList.contains('show')) closeSettings(); else openSettings();
+  }
+
+  // --- Events ---
+  frame.addEventListener('load', onFrameLoad);
+  frame.addEventListener('error', onFrameError);
+
+  btnRefresh.addEventListener('click', function(){ loadSite('ব্যবহারকারী রিফ্রেশ করেছেন'); });
+  btnOpenNew.addEventListener('click', function(){ openDirectNewTab(); });
+  btnSettings.addEventListener('click', toggleSettings);
+  drawerBackdrop.addEventListener('click', closeSettings);
+
+  btnApply.addEventListener('click', function(){
+    applySettingsFromUI();
+    closeSettings();
+    loadSite('সেটিংস প্রয়োগ করা হয়েছে');
+    showToast('সেটিংস প্রয়োগ হয়েছে');
+  });
+  btnReset.addEventListener('click', function(){
+    state.target = DEFAULT_TARGET;
+    state.adBlock = true;
+    state.useProxy = true;
+    state.autoHideOverlay = true;
+    syncUI(); saveSettings();
+    showToast('ডিফল্ট সেটিংস ফিরিয়ে দেওয়া হয়েছে');
+  });
+  btnTestProxy.addEventListener('click', function(){ testProxy(); });
+
+  btnOverlayRetry.addEventListener('click', function(){ loadSite('আবার চেষ্টা করা হচ্ছে'); });
+  btnOverlayOpen.addEventListener('click', function(){ openDirectNewTab(); });
+  btnOverlayProxy.addEventListener('click', function(){
+    state.useProxy = true; toggleProxy.checked = true; saveSettings(); updateMeta();
+    closeSettings();
+    loadSite('প্রক্সি মোড চালু করা হয়েছে');
+  });
+  btnOverlayHide.addEventListener('click', function(){ hideOverlay(); });
+
+  // Keyboard shortcut: R to reload when not typing
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea') return;
+    if (e.key === 'r' || e.key === 'R'){ loadSite('কীবোর্ড রিফ্রেশ'); }
+    if (e.key === 'Escape'){ closeSettings(); }
+  });
+
+  // Initial boot
+  loadSettings();
+  // Ensure target is the requested one by default on first run
+  if (!state.target) state.target = DEFAULT_TARGET;
+  syncUI();
+  updateMeta();
+
+  // Smart default: if opened as file://, proxy won't work
+  if (location.protocol === 'file:'){
+    state.proxyAvailable = false;
+    if (state.useProxy){
+      // keep setting but explain; try direct load and show notice
+      showToast('file:// মোড: প্রক্সির জন্য server.py চালান');
+    }
+  }
+
+  // Start loading immediately on page enter
+  loadSite('পেজ ওপেন হওয়ার সাথে সাথেই অটো-লোড');
+
+  // Extra: detect likely XFO/CSP block by observing that frame stays blank-ish in direct mode after a while.
+  // We can't inspect cross-origin content, so we provide explicit diagnostics and easy fallback.
+  setTimeout(function(){
+    if (state.mode.indexOf('সরাসরি') !== -1 && overlay.classList.contains('show')){
+      // strengthen message
+      overlayReason.innerHTML = '<b>সম্ভাব্য ব্লক শনাক্ত:</b> সরাসরি iframe লোড ব্লক হতে পারে।'
+        + '<br><b>প্রমাণ (সার্ভার হেডার):</b> <code>X-Frame-Options: SAMEORIGIN</code>, <code>frame-ancestors \'self\'</code>।'
+        + '<br><b>টার্গেট:</b> <code>' + escapeHtml(state.target) + '</code>'
+        + '<br><br><b>করণীয়:</b> নিচের <b>“প্রক্সি মোডে খুলুন”</b> বাটন চাপুন (সবচেয়ে ভালো, যদি <code>server.py</code> দিয়ে খোলা হয়), অথবা <b>“সরাসরি নতুন ট্যাবে খুলুন”</b>।';
+      setStatus('bad', 'সরাসরি এম্বেড ব্লক হওয়ার সম্ভাবনা');
+    }
+  }, 3500);
+
+})();
+</script>
+</body>
+</html>
